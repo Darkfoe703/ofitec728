@@ -1,0 +1,23 @@
+# Archivos que no se mandan al contexto de build de Docker.
+.git
+.gitignore
+.venv
+.env
+.env.*
+.ruff_cache
+.mypy_cache
+.pytest_cache
+htmlcov
+.coverage
+.coverage.*
+**/__pycache__
+**/*.py[cod]
+staticfiles
+media
+*.log
+docs
+tests
+AGENT.md
+PLAN.md
+INDAGACIONES.md
+Makefile

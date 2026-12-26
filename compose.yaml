@@ -1,0 +1,47 @@
+# Entorno de desarrollo local de Ofitec 728.
+# Uso: `docker compose up --build -d` y después `docker compose exec web python manage.py migrate`.
+
+name: ofitec728
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?definí POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?definí POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definí POSTGRES_PASSWORD en .env}
+    volumes:
+      # En PostgreSQL 18 la imagen guarda los datos en /var/lib/postgresql/18/docker,
+      # por eso el volumen va montado en el directorio padre.
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      # Dentro de la red de Compose la base se llama `db`, no 127.0.0.1.
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      # Montamos el repo para que el servidor de desarrollo vea los cambios sin rebuild.
+      - .:/app
+    ports:
+      # Solo accesible desde esta máquina; cambiá WEB_PORT en .env si el 8000 está ocupado.
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+
+volumes:
+  postgres_data:

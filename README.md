@@ -49,6 +49,26 @@ make migrate            # aplica migraciones (requiere PostgreSQL configurado en
 make run                # levanta el servidor de desarrollo
 ```
 
+## Docker Compose (desarrollo local)
+
+Alternativa a usar tu `.venv` y tu PostgreSQL local: levanta PostgreSQL 18 y Django en contenedores con las mismas variables del `.env`.
+
+```bash
+docker compose up --build -d     # construye la imagen y levanta db + web
+docker compose exec web python manage.py migrate
+docker compose exec web python manage.py createsuperuser  # opcional, para entrar al admin
+docker compose exec web python manage.py test
+```
+
+- App: <http://127.0.0.1:8000> (escucha solo en local; el puerto se cambia con `WEB_PORT` en `.env`).
+- El código se monta como volumen en `/app`, así que los cambios se ven sin rebuild. Si cambiás dependencias (`pyproject.toml`/`uv.lock`), corré `docker compose build web`.
+- La base **no** publica el puerto 5432 al host (evita chocar con un PostgreSQL local). Para entrar con `psql`:
+  ```bash
+  docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+  ```
+- Los datos quedan en el volumen `ofitec728_postgres_data`. `docker compose down` baja todo y conserva los datos; `docker compose down -v` **borra la base del compose**.
+- Logs: `docker compose logs -f web`.
+
 ## Atajos con Make
 
 `make` o `make help` lista los targets disponibles:
