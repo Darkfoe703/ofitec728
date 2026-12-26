@@ -51,3 +51,24 @@ warn_redundant_casts = true
 # Django y django-environ todavía no traen tipos; cuando haya modelos evaluamos django-stubs.
 module = ["django.*", "environ.*"]
 ignore_missing_imports = true
+
+[tool.basedpyright]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+# Django no trae stubs: no inferir tipos desde su código fuente.
+useLibraryCodeForTypes = false
+include = ["apps", "config", "tests"]
+exclude = [".venv", "**/migrations"]
+
+# Django y django-environ no traen stubs; alineado con la config de mypy.
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportUnknownParameterType = false
+reportMissingParameterType = false
+reportUnannotatedClassAttribute = false
+reportAny = false
+reportUnusedCallResult = false
+reportImplicitOverride = false
+reportConstantRedefinition = false

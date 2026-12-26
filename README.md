@@ -2,8 +2,6 @@
 
 Sistema interno de gestión operativa de la Oficina Técnica / Sala Técnica de la Escuela 728: inventario, préstamos, mantenimiento y reportes.
 
-Antes de tocar código, datos o infraestructura, leé [`AGENT.md`](AGENT.md). El plan y las decisiones están en [`PLAN.md`](PLAN.md) e [`INDAGACIONES.md`](INDAGACIONES.md).
-
 ## Idioma del desarrollo
 
 > Siempre es recomendable hacer el desarrollo íntegramente en inglés. Sin embargo, para facilitar el mantenimiento en un entorno educativo, este proyecto se hará en español.
